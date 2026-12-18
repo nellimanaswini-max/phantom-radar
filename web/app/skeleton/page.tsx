@@ -9,6 +9,7 @@ import { BarcodeDivider } from "@/components/retail/BarcodeDivider";
 import { DailyListSkeleton } from "@/components/retail/DailyListSkeleton";
 import { StampLabel } from "@/components/retail/StampLabel";
 import { StickerBadge } from "@/components/retail/StickerBadge";
+import { DataFallbackNotice } from "@/components/ui/DataFallbackNotice";
 import { Select, type SelectOption } from "@/components/ui/Select";
 import { useDailyList } from "@/lib/data/hooks";
 
@@ -35,8 +36,9 @@ export default function SkeletonPage() {
   }, [data, selectedStore]);
 
   const isLoading = storesLoading || listLoading;
-  const errorMessage =
-    storesError ?? (listError instanceof Error ? listError.message : null);
+  const listErrorMessage =
+    listError instanceof Error ? listError.message : null;
+  const errorMessage = storesError ?? listErrorMessage;
 
   return (
     <div className="space-y-5">
@@ -45,8 +47,12 @@ export default function SkeletonPage() {
           title="Shelf Table Skeleton View"
           subtitle="Tabular daily-list view backed by the swappable DataProvider (no auth or backend required)."
           action={
-            <StickerBadge tone={source === "local" ? "amber" : "steel"}>
-              {source === "local" ? "LOCAL CSV" : "FIXTURES"}
+            <StickerBadge tone={source === "fixtures" ? "steel" : "amber"}>
+              {source === "demo"
+                ? "DEMO OFFLINE"
+                : source === "local"
+                  ? "LOCAL CSV"
+                  : "FIXTURES"}
             </StickerBadge>
           }
         />
@@ -98,13 +104,11 @@ export default function SkeletonPage() {
         code={data ? `${data.store_id} // ${data.date}` : undefined}
       />
 
-      {errorMessage && (
-        <div
-          role="alert"
-          className="rounded-[var(--pr-radius-md)] border border-[var(--pr-signal-phantom-border)] bg-[var(--pr-signal-phantom-bg)] p-4 text-sm text-[var(--pr-signal-phantom-fg)]"
-        >
-          {errorMessage}
-        </div>
+      {listErrorMessage && !storesError && (
+        <DataFallbackNotice
+          title="Unable to load shelf table"
+          message={listErrorMessage}
+        />
       )}
 
       {isLoading && <DailyListSkeleton rows={5} />}

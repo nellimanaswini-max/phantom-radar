@@ -6,6 +6,7 @@ import { RouteTransition } from "@/components/layout/RouteTransition";
 import { StoreShellProvider } from "@/components/layout/StoreShellContext";
 import { QueryProvider } from "@/components/providers/QueryProvider";
 import { TooltipProvider } from "@/components/ui/Tooltip";
+import { DataSourceProvider } from "@/lib/data/DataSourceContext";
 import { Stage } from "@/three/Stage";
 import "./globals.css";
 
@@ -44,15 +45,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="min-h-full">
         <QueryProvider>
-          <TooltipProvider>
-            <StoreShellProvider>
-              <Stage>
-                <RouteTransition>
-                  <AppShell>{children}</AppShell>
-                </RouteTransition>
-              </Stage>
-            </StoreShellProvider>
-          </TooltipProvider>
+          <DataSourceProvider>
+            <TooltipProvider>
+              <StoreShellProvider>
+                <Stage>
+                  <RouteTransition>
+                    <AppShell>{children}</AppShell>
+                  </RouteTransition>
+                </Stage>
+              </StoreShellProvider>
+            </TooltipProvider>
+          </DataSourceProvider>
         </QueryProvider>
       </body>
     </html>

@@ -19,6 +19,7 @@ import { StickerBadge } from "@/components/retail/StickerBadge";
 import { TapeStrip } from "@/components/retail/TapeStrip";
 import { Icon } from "@/components/ui/Icon";
 import { Select, type SelectOption } from "@/components/ui/Select";
+import { useDataSource } from "@/lib/data/DataSourceContext";
 import { useDailyList, useStoreShelf } from "@/lib/data/hooks";
 import type {
   DailyListItem,
@@ -76,6 +77,7 @@ export function StoreTwinWorkspace({ routeStoreId }: { routeStoreId: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { source, switchToDemo } = useDataSource();
   const { stores, setSelectedStoreId } = useStoreShell();
   const { tier, forceStaticFallback, invalidateStage } = useStageStatus();
 
@@ -355,13 +357,27 @@ export function StoreTwinWorkspace({ routeStoreId }: { routeStoreId: string }) {
           <div className="space-y-3">
             <h1 className="text-xl font-bold">Store Twin Unavailable</h1>
             <p className="text-sm">{message}</p>
-            <Link
-              href="/stores"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--pr-radius-md)] border border-[var(--pr-surface-input-border)] bg-[var(--pr-surface-card)] px-4 py-2 text-sm font-semibold text-[var(--pr-text-primary)] hover:bg-[var(--pr-surface-card-muted)] hover:no-underline"
-            >
-              <Icon name="store" size={16} />
-              <span>Return to Valid Store Preview</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              {source === "local" && (
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="md"
+                  data-testid="switch-to-demo-button"
+                  onClick={switchToDemo}
+                >
+                  <Icon name="package" size={16} />
+                  <span>Switch to demo data</span>
+                </Button>
+              )}
+              <Link
+                href="/stores"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--pr-radius-md)] border border-[var(--pr-surface-input-border)] bg-[var(--pr-surface-card)] px-4 py-2 text-sm font-semibold text-[var(--pr-text-primary)] hover:bg-[var(--pr-surface-card-muted)] hover:no-underline"
+              >
+                <Icon name="store" size={16} />
+                <span>Return to Valid Store Preview</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -10,9 +10,11 @@ import {
 } from "@/components/layout/StoreShellContext";
 import { StickerBadge } from "@/components/retail/StickerBadge";
 import { TapeStrip } from "@/components/retail/TapeStrip";
+import { DataFallbackNotice } from "@/components/ui/DataFallbackNotice";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Select, type SelectOption } from "@/components/ui/Select";
+import { useDataSource } from "@/lib/data/DataSourceContext";
 import { useStageStatus } from "@/three/Stage";
 
 function ShellNav({ activeStoreSlug }: { activeStoreSlug: string }) {
@@ -76,10 +78,12 @@ function ShellNav({ activeStoreSlug }: { activeStoreSlug: string }) {
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { active: stageActive } = useStageStatus();
+  const { isDemoFallbackActive, resetSource } = useDataSource();
   const {
     source,
     stores,
     storesLoading,
+    storesError,
     selectedStoreId,
     setSelectedStoreId,
     viewingAs,
@@ -206,14 +210,31 @@ export function AppShell({ children }: { children: ReactNode }) {
         <TapeStrip
           icon="tag"
           label={
-            source === "local"
-              ? "LOCAL R1 CSV MODE — static submission preview (synthetic R1 pack)"
-              : "SYNTHETIC FIXTURES MODE — deterministic seeded data (no real store data)"
+            source === "demo"
+              ? "Demo data: synthetic, offline — bundled snapshot, zero network"
+              : source === "local"
+                ? "LOCAL R1 CSV MODE — static submission preview (synthetic R1 pack)"
+                : "SYNTHETIC FIXTURES MODE — deterministic seeded data (no real store data)"
           }
         >
-          <StickerBadge tone={source === "local" ? "amber" : "steel"}>
-            {source === "local" ? "NEXT_PUBLIC_DATA_SOURCE=local" : "FIXTURES"}
-          </StickerBadge>
+          <span data-testid="data-source-badge">
+            <StickerBadge tone={source === "fixtures" ? "steel" : "amber"}>
+              {source === "demo"
+                ? "NEXT_PUBLIC_DATA_SOURCE=demo"
+                : source === "local"
+                  ? "NEXT_PUBLIC_DATA_SOURCE=local"
+                  : "FIXTURES"}
+            </StickerBadge>
+          </span>
+          {isDemoFallbackActive && (
+            <button
+              type="button"
+              onClick={resetSource}
+              className="rounded-[var(--pr-radius-sm)] border border-[var(--pr-surface-input-border)] bg-[var(--pr-surface-card)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--pr-text-primary)] hover:bg-[var(--pr-surface-card-muted)]"
+            >
+              Retry local source
+            </button>
+          )}
           <span className="font-mono text-[11px]">
             Cosmetic role: <strong>{activeRoleMeta.label}</strong>
           </span>
@@ -227,6 +248,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           stageActive ? "pointer-events-none" : "",
         ].join(" ")}
       >
+        {storesError && (
+          <div className="mb-4">
+            <DataFallbackNotice
+              title="Unable to load store directory"
+              message={storesError}
+            />
+          </div>
+        )}
         <ErrorBoundary title="Shelf display interrupted">
           {children}
         </ErrorBoundary>
@@ -239,7 +268,17 @@ export function AppShell({ children }: { children: ReactNode }) {
             Phantom Radar · Standalone UI preview on swappable DataProvider (
             {source})
           </span>
-          <span className="font-mono">{activeRoleMeta.note}</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/tour"
+              data-testid="footer-tour-link"
+              className="inline-flex min-h-[32px] items-center gap-1 font-semibold text-[var(--pr-text-link)] underline-offset-2 hover:underline"
+            >
+              <Icon name="eye" size={13} />
+              <span>Guided Tour</span>
+            </Link>
+            <span className="font-mono">{activeRoleMeta.note}</span>
+          </div>
         </div>
       </footer>
     </div>

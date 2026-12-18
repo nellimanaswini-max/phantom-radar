@@ -8,6 +8,7 @@ import { SalesVsStockChart } from "@/components/retail/SalesVsStockChart";
 import { StampLabel } from "@/components/retail/StampLabel";
 import { StickerBadge } from "@/components/retail/StickerBadge";
 import { TapeStrip } from "@/components/retail/TapeStrip";
+import { DataFallbackNotice } from "@/components/ui/DataFallbackNotice";
 import { Icon } from "@/components/ui/Icon";
 import { useCandidate, useSkuSeries } from "@/lib/data/hooks";
 import type { DailyListItem } from "@/lib/data/schemas";
@@ -149,12 +150,14 @@ export function SkuDetailDrawer({
                 <div className="h-72 animate-pulse rounded-[var(--pr-radius-md)] bg-[var(--pr-neutral-200)]" />
               )}
               {seriesError && (
-                <p
-                  role="alert"
-                  className="text-xs text-[var(--pr-signal-phantom-fg)]"
-                >
-                  Unable to load series.
-                </p>
+                <DataFallbackNotice
+                  title="Unable to load 28-day series"
+                  message={
+                    seriesError instanceof Error
+                      ? seriesError.message
+                      : "Unable to load series."
+                  }
+                />
               )}
               {series && <SalesVsStockChart series={series} />}
             </section>

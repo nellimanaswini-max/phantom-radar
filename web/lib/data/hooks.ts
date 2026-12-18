@@ -1,7 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { getDataProvider, getDataSource } from "./index";
+import { useDataSource } from "./DataSourceContext";
+import { getDataProvider } from "./index";
 
 export const dataQueryKeys = {
   stores: (source: string) => ["stores", source] as const,
@@ -16,17 +17,18 @@ export const dataQueryKeys = {
 };
 
 export function useStores() {
-  const source = getDataSource();
+  const { source } = useDataSource();
   const provider = getDataProvider(source);
   return useQuery({
     queryKey: dataQueryKeys.stores(source),
     queryFn: () => provider.listStores(),
     staleTime: 60_000,
+    retry: source === "local" ? false : 1,
   });
 }
 
 export function useDailyList(storeId: string | undefined, date?: string) {
-  const source = getDataSource();
+  const { source } = useDataSource();
   const provider = getDataProvider(source);
   return useQuery({
     queryKey: dataQueryKeys.dailyList(source, storeId ?? "", date),
@@ -38,11 +40,12 @@ export function useDailyList(storeId: string | undefined, date?: string) {
     },
     enabled: Boolean(storeId),
     staleTime: 30_000,
+    retry: source === "local" ? false : 1,
   });
 }
 
 export function useCandidate(id: string | undefined) {
-  const source = getDataSource();
+  const { source } = useDataSource();
   const provider = getDataProvider(source);
   return useQuery({
     queryKey: dataQueryKeys.candidate(source, id ?? ""),
@@ -53,6 +56,7 @@ export function useCandidate(id: string | undefined) {
       return provider.candidate(id);
     },
     enabled: Boolean(id),
+    retry: source === "local" ? false : 1,
   });
 }
 
@@ -61,7 +65,7 @@ export function useSkuSeries(
   skuId: string | undefined,
   window = 28,
 ) {
-  const source = getDataSource();
+  const { source } = useDataSource();
   const provider = getDataProvider(source);
   return useQuery({
     queryKey: dataQueryKeys.skuSeries(
@@ -77,11 +81,12 @@ export function useSkuSeries(
       return provider.skuSeries(storeId, skuId, window);
     },
     enabled: Boolean(storeId && skuId),
+    retry: source === "local" ? false : 1,
   });
 }
 
 export function useStoreShelf(storeId: string | undefined) {
-  const source = getDataSource();
+  const { source } = useDataSource();
   const provider = getDataProvider(source);
   return useQuery({
     queryKey: dataQueryKeys.storeShelf(source, storeId ?? ""),
@@ -98,11 +103,12 @@ export function useStoreShelf(storeId: string | undefined) {
 }
 
 export function useImpact() {
-  const source = getDataSource();
+  const { source } = useDataSource();
   const provider = getDataProvider(source);
   return useQuery({
     queryKey: dataQueryKeys.impact(source),
     queryFn: () => provider.impact(),
     staleTime: 60_000,
+    retry: source === "local" ? false : 1,
   });
 }

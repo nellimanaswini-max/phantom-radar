@@ -14,6 +14,7 @@ import { SkuDetailDrawer } from "@/components/retail/SkuDetailDrawer";
 import { StampLabel } from "@/components/retail/StampLabel";
 import { StickerBadge } from "@/components/retail/StickerBadge";
 import { TapeStrip } from "@/components/retail/TapeStrip";
+import { DataFallbackNotice } from "@/components/ui/DataFallbackNotice";
 import { Icon } from "@/components/ui/Icon";
 import { Select, type SelectOption } from "@/components/ui/Select";
 import { useDailyList } from "@/lib/data/hooks";
@@ -140,7 +141,11 @@ export function TodayWorkspace({ routeStoreId }: { routeStoreId: string }) {
                 {activeStore?.region ?? "REGION"}
               </StickerBadge>
               <StickerBadge tone="paper">
-                {source === "local" ? "LOCAL R1 CSV" : "SYNTHETIC FIXTURES"}
+                {source === "demo"
+                  ? "DEMO DATA: SYNTHETIC, OFFLINE"
+                  : source === "local"
+                    ? "LOCAL R1 CSV"
+                    : "SYNTHETIC FIXTURES"}
               </StickerBadge>
               <StickerBadge tone="steel">demo: not saved</StickerBadge>
             </div>
@@ -234,14 +239,14 @@ export function TodayWorkspace({ routeStoreId }: { routeStoreId: string }) {
       />
 
       {error && (
-        <div
-          role="alert"
-          className="rounded-[var(--pr-radius-md)] border border-[var(--pr-signal-phantom-border)] bg-[var(--pr-signal-phantom-bg)] p-4 text-sm text-[var(--pr-signal-phantom-fg)]"
-        >
-          {error instanceof Error
-            ? error.message
-            : "Failed to load today list."}
-        </div>
+        <DataFallbackNotice
+          title="Unable to load Today's 20 list"
+          message={
+            error instanceof Error
+              ? error.message
+              : "Failed to load today list."
+          }
+        />
       )}
 
       {isLoading && <DailyListSkeleton rows={6} />}

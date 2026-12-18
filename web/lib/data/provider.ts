@@ -4,7 +4,8 @@
  * Implementations:
  *  - `FixturesDataProvider` (`NEXT_PUBLIC_DATA_SOURCE=fixtures`, default)
  *  - `LocalDataProvider` (`NEXT_PUBLIC_DATA_SOURCE=local`, built from R1 CSV)
- *  - Future `ApiDataProvider` (Prompt 12+ OpenAPI client)
+ *  - `DemoDataProvider` (`NEXT_PUBLIC_DATA_SOURCE=demo`, bundled offline synthetic snapshot)
+ *  - Future `ApiDataProvider` (OpenAPI client)
  */
 import type {
   CandidateDetail,

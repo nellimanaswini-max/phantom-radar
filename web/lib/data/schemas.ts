@@ -34,7 +34,7 @@ export const IsoDateSchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO YYYY-MM-DD date");
 
-export const DataSourceKindSchema = z.enum(["fixtures", "local"]);
+export const DataSourceKindSchema = z.enum(["fixtures", "local", "demo"]);
 export type DataSourceKind = z.infer<typeof DataSourceKindSchema>;
 
 export const PredictedTypeSchema = z.enum([
@@ -183,7 +183,12 @@ export const SkuSeriesResponseSchema = z
     points: z.array(SkuSeriesPointSchema),
     onset_window: OnsetWindowSchema.nullable(),
     silent_days: z.number().int().min(0).nullable(),
-    series_source: z.enum(["fixtures", "local_raw", "fixtures_fallback"]),
+    series_source: z.enum([
+      "fixtures",
+      "local_raw",
+      "fixtures_fallback",
+      "demo",
+    ]),
     fallback_notice: z.string().max(240).nullable(),
   })
   .strict();

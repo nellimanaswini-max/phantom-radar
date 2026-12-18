@@ -51,6 +51,14 @@ export function Act8({ isActive, firstStoreId }: LandingActProps) {
           <Icon name="store" size={16} />
           <span>Browse Store Preview</span>
         </Link>
+
+        <Link
+          href="/tour"
+          className="inline-flex min-h-[48px] items-center gap-2 rounded-[var(--pr-radius-md)] border border-[var(--pr-surface-input-border)] bg-[var(--pr-surface-card)] px-4 py-2 text-sm font-semibold text-[var(--pr-text-primary)] hover:bg-[var(--pr-surface-card-muted)] hover:no-underline"
+        >
+          <Icon name="eye" size={16} />
+          <span>Guided Tour</span>
+        </Link>
       </div>
 
       <div className="pt-1">

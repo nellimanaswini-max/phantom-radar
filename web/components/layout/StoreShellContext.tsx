@@ -7,6 +7,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useDataSource } from "@/lib/data/DataSourceContext";
 import { useStores } from "@/lib/data/hooks";
 import type { DataSourceKind, StoreSummary } from "@/lib/data/schemas";
 
@@ -55,6 +56,7 @@ interface StoreShellContextValue {
 const StoreShellContext = createContext<StoreShellContextValue | null>(null);
 
 export function StoreShellProvider({ children }: { children: ReactNode }) {
+  const { source } = useDataSource();
   const { data, isLoading, error } = useStores();
   const stores = useMemo(() => data?.stores ?? [], [data]);
   const [chosenStoreId, setChosenStoreId] = useState<string>("");
@@ -74,7 +76,7 @@ export function StoreShellProvider({ children }: { children: ReactNode }) {
   );
 
   const value: StoreShellContextValue = {
-    source: data?.source ?? "fixtures",
+    source: data?.source ?? source,
     stores,
     storesLoading: isLoading,
     storesError: error instanceof Error ? error.message : null,

@@ -1,4 +1,4 @@
-.PHONY: setup setup-server setup-web dev \
+.PHONY: setup setup-server setup-web dev demo \
 	lint lint-server lint-web \
 	typecheck typecheck-server typecheck-web \
 	test test-server test-web \
@@ -13,6 +13,9 @@ setup-server:
 
 setup-web:
 	cd web && pnpm install --frozen-lockfile
+
+demo:
+	cd web && pnpm demo
 
 dev:
 	@echo "Starting API on :8000 and web on :3000..."

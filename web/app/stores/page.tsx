@@ -10,6 +10,7 @@ import { DailyListSkeleton } from "@/components/retail/DailyListSkeleton";
 import { PriceTagRow } from "@/components/retail/PriceTagRow";
 import { StampLabel } from "@/components/retail/StampLabel";
 import { StickerBadge } from "@/components/retail/StickerBadge";
+import { DataFallbackNotice } from "@/components/ui/DataFallbackNotice";
 import { Icon } from "@/components/ui/Icon";
 import { Select, type SelectOption } from "@/components/ui/Select";
 import { useDailyList, useSkuSeries } from "@/lib/data/hooks";
@@ -63,8 +64,9 @@ export default function StoresPreviewPage() {
   }, [dailyData]);
 
   const isLoading = storesLoading || listLoading;
-  const errorMessage =
-    storesError ?? (listError instanceof Error ? listError.message : null);
+  const listErrorMessage =
+    listError instanceof Error ? listError.message : null;
+  const errorMessage = storesError ?? listErrorMessage;
 
   const todayRouteHref = `/stores/${encodeURIComponent(
     selectedStoreId || "FX-STR-01",
@@ -82,9 +84,11 @@ export default function StoresPreviewPage() {
                 {selectedStore?.region ?? "REGION"}
               </StickerBadge>
               <StickerBadge tone="paper">
-                {source === "local"
-                  ? "R1 CSV PREVIEW (SYNTHETIC)"
-                  : "SEEDED SYNTHETIC FIXTURES"}
+                {source === "demo"
+                  ? "DEMO DATA: SYNTHETIC, OFFLINE"
+                  : source === "local"
+                    ? "R1 CSV PREVIEW (SYNTHETIC)"
+                    : "SEEDED SYNTHETIC FIXTURES"}
               </StickerBadge>
             </div>
 
@@ -199,13 +203,11 @@ export default function StoresPreviewPage() {
         }
       />
 
-      {errorMessage && (
-        <div
-          role="alert"
-          className="rounded-[var(--pr-radius-md)] border border-[var(--pr-signal-phantom-border)] bg-[var(--pr-signal-phantom-bg)] p-4 text-sm text-[var(--pr-signal-phantom-fg)]"
-        >
-          {errorMessage}
-        </div>
+      {listErrorMessage && !storesError && (
+        <DataFallbackNotice
+          title="Unable to load daily list"
+          message={listErrorMessage}
+        />
       )}
 
       {isLoading && <DailyListSkeleton rows={6} />}

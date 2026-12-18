@@ -9,8 +9,10 @@
     "lint": "eslint",
     "contrast": "node ../scripts/contrast_check.ts",
     "build:local-data": "node ../scripts/build_local_data.ts",
+    "demo": "node ../scripts/demo.ts",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:demo": "playwright test -c playwright.demo.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.2",

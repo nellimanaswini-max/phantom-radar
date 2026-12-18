@@ -83,8 +83,10 @@ describe("FixturesDataProvider contract", () => {
     expect(getDataSource(undefined)).toBe("fixtures");
     expect(getDataSource("unknown")).toBe("fixtures");
     expect(getDataSource("local")).toBe("local");
+    expect(getDataSource("demo")).toBe("demo");
     expect(getDataProvider("fixtures").source).toBe("fixtures");
     expect(getDataProvider("local").source).toBe("local");
+    expect(getDataProvider("demo").source).toBe("demo");
   });
 });
 
