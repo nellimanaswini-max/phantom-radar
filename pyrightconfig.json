@@ -1,0 +1,12 @@
+{
+  "venvPath": "server",
+  "venv": ".venv",
+  "pythonVersion": "3.13",
+  "include": ["server"],
+  "executionEnvironments": [
+    {
+      "root": "server",
+      "extraPaths": ["server"]
+    }
+  ]
+}

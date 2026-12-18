@@ -1,0 +1,23 @@
+# Verified R1 submission format (ADR 0006, aligned with data/raw/evaluate.py).
+version: 1
+status: verified
+max_per_store_day: 20
+date_format: "%Y-%m-%d"
+neutralize_reason_only: true
+
+# Ordered list of exported columns (`evaluate.py` REQUIRED_COLS + OPTIONAL_COLS):
+columns:
+  - field: date
+    header: date
+  - field: store_id
+    header: store_id
+  - field: sku_id
+    header: sku_id
+  - field: rank
+    header: rank
+  - field: confidence
+    header: confidence
+  - field: reason
+    header: reason
+  - field: predicted_type
+    header: predicted_type

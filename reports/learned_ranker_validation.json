@@ -1,0 +1,148 @@
+{
+  "dataset_name": "R1 official synthetic pack, dev labels",
+  "generated_at_utc": "2026-12-18T00:15:33Z",
+  "training_time_sec": 86.93,
+  "label_cutoff_date": "2026-09-02",
+  "cutoff_date": "2026-07-26",
+  "initial_pool_size": 200,
+  "initial_pool_positive_recall": 0.818362,
+  "pool_size_used": 400,
+  "pool_positive_recall": 0.92896,
+  "pool_positive_hits": 21511,
+  "pool_positive_total": 23156,
+  "hyperparameters": {
+    "n_estimators": 250,
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "max_depth": 5,
+    "min_child_samples": 50,
+    "early_stopping_rounds": 25,
+    "class_weight": null,
+    "seed": 42,
+    "best_rank_iter_final": 250,
+    "best_type_iter_final": 250
+  },
+  "rules_heldout": {
+    "name": "Rules (Prompt 8)",
+    "precision_at_20": 0.446647,
+    "ci_low": 0.394857,
+    "ci_high": 0.497539,
+    "se": 0.027764,
+    "row_recall": 0.444761,
+    "episode_recall": 0.259714,
+    "share_of_flags_on_delisted": 0.0,
+    "ceiling_precision_at_20": 0.866963,
+    "n_store_days": 507,
+    "n_stores": 13,
+    "n_rows_scored": 10140,
+    "type_accuracy": 0.78737,
+    "extra": null
+  },
+  "learned_heldout": {
+    "name": "Learned (LightGBM + Platt)",
+    "precision_at_20": 0.50641,
+    "ci_low": 0.452342,
+    "ci_high": 0.564896,
+    "se": 0.030495,
+    "row_recall": 0.504272,
+    "episode_recall": 0.33606,
+    "share_of_flags_on_delisted": 0.000493,
+    "ceiling_precision_at_20": 0.866963,
+    "n_store_days": 507,
+    "n_stores": 13,
+    "n_rows_scored": 10140,
+    "type_accuracy": 0.776028,
+    "extra": null
+  },
+  "per_format_comparison": [
+    {
+      "format": "Express",
+      "rules_p20": 0.395513,
+      "learned_p20": 0.466987,
+      "delta": 0.071474
+    },
+    {
+      "format": "Hyper",
+      "rules_p20": 0.484872,
+      "learned_p20": 0.525641,
+      "delta": 0.040769
+    },
+    {
+      "format": "Market",
+      "rules_p20": 0.45,
+      "learned_p20": 0.521795,
+      "delta": 0.071795
+    }
+  ],
+  "calibration_table": [
+    {
+      "bin_index": 1,
+      "count": 19439,
+      "mean_calibrated_prob": 0.0035,
+      "empirical_hit_rate": 0.0043
+    },
+    {
+      "bin_index": 2,
+      "count": 19439,
+      "mean_calibrated_prob": 0.0054,
+      "empirical_hit_rate": 0.0055
+    },
+    {
+      "bin_index": 3,
+      "count": 19439,
+      "mean_calibrated_prob": 0.0073,
+      "empirical_hit_rate": 0.0072
+    },
+    {
+      "bin_index": 4,
+      "count": 19439,
+      "mean_calibrated_prob": 0.0095,
+      "empirical_hit_rate": 0.0088
+    },
+    {
+      "bin_index": 5,
+      "count": 19439,
+      "mean_calibrated_prob": 0.0122,
+      "empirical_hit_rate": 0.0142
+    },
+    {
+      "bin_index": 6,
+      "count": 19439,
+      "mean_calibrated_prob": 0.0161,
+      "empirical_hit_rate": 0.0169
+    },
+    {
+      "bin_index": 7,
+      "count": 19439,
+      "mean_calibrated_prob": 0.0217,
+      "empirical_hit_rate": 0.0228
+    },
+    {
+      "bin_index": 8,
+      "count": 19439,
+      "mean_calibrated_prob": 0.0315,
+      "empirical_hit_rate": 0.0316
+    },
+    {
+      "bin_index": 9,
+      "count": 19439,
+      "mean_calibrated_prob": 0.0548,
+      "empirical_hit_rate": 0.0568
+    },
+    {
+      "bin_index": 10,
+      "count": 19439,
+      "mean_calibrated_prob": 0.3277,
+      "empirical_hit_rate": 0.3217
+    }
+  ],
+  "gate": {
+    "diff": 0.059763,
+    "half_ci_width": 0.056277,
+    "threshold": 0.056277,
+    "worst_format_drop": 0.0,
+    "adopted": true,
+    "selected_ranker": "learned",
+    "decision_reason": "diff=+0.0598 >= max(0.01, half_ci=0.0563)=0.0563 and worst_format_delta=+0.0000 >= -0.01"
+  }
+}

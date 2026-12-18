@@ -1,0 +1,26 @@
+{
+  "route": "/stores/FX-STR-01/twin",
+  "tier": "medium",
+  "instanceCount": 800,
+  "browser": "Playwright Chromium (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36)",
+  "device": "win32 x64 (Intel(R) Core(TM) Ultra 7 155H)",
+  "softwareGL": true,
+  "note": "Measured on headless Chromium with software-rasterized WebGL (SwiftShader); 20 Hz Top-20 pulse invalidation active.",
+  "sampleCount": 5,
+  "minMs": 16.7,
+  "medianMs": 499.9,
+  "meanMs": 386.66,
+  "p95Ms": 500,
+  "maxMs": 566.7,
+  "lastReportedFrameMs": 354,
+  "drawCalls": 71,
+  "triangles": 21616,
+  "samplesMs": [
+    500,
+    16.7,
+    566.7,
+    499.9,
+    350
+  ],
+  "capturedAtUtc": "2026-12-18T13:40:31.976Z"
+}

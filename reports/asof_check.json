@@ -1,0 +1,52 @@
+{
+  "dataset": "R1 official synthetic pack",
+  "generated_at_utc": "2026-12-18T01:32:45Z",
+  "status": "PASSED",
+  "total_differing_rows": 0,
+  "checks": [
+    {
+      "window": "test",
+      "data_cutoff_date": "2026-09-10",
+      "expected_emitted_through": "2026-09-11",
+      "format_valid": true,
+      "format_errors": [],
+      "rows_compared": 4500,
+      "differing_rows": 0,
+      "sample_diffs": [],
+      "passed": true
+    },
+    {
+      "window": "test",
+      "data_cutoff_date": "2026-09-17",
+      "expected_emitted_through": "2026-09-18",
+      "format_valid": true,
+      "format_errors": [],
+      "rows_compared": 8000,
+      "differing_rows": 0,
+      "sample_diffs": [],
+      "passed": true
+    },
+    {
+      "window": "test",
+      "data_cutoff_date": "2026-09-24",
+      "expected_emitted_through": "2026-09-25",
+      "format_valid": true,
+      "format_errors": [],
+      "rows_compared": 11500,
+      "differing_rows": 0,
+      "sample_diffs": [],
+      "passed": true
+    },
+    {
+      "window": "dev",
+      "data_cutoff_date": "2026-07-15",
+      "expected_emitted_through": "2026-07-16",
+      "format_valid": true,
+      "format_errors": [],
+      "rows_compared": 21500,
+      "differing_rows": 0,
+      "sample_diffs": [],
+      "passed": true
+    }
+  ]
+}

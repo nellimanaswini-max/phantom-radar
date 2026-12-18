@@ -1,0 +1,41 @@
+{
+  "dataset": "committed synthetic CI sample",
+  "generated_at_utc": "2026-12-18T06:36:47Z",
+  "status": "PASSED",
+  "total_differing_rows": 0,
+  "checks": [
+    {
+      "window": "synthetic_sample",
+      "data_cutoff_date": "2026-07-15",
+      "expected_emitted_through": "2026-07-16",
+      "format_valid": true,
+      "format_errors": [],
+      "rows_compared": 2580,
+      "differing_rows": 0,
+      "sample_diffs": [],
+      "passed": true
+    },
+    {
+      "window": "synthetic_sample",
+      "data_cutoff_date": "2026-08-01",
+      "expected_emitted_through": "2026-08-02",
+      "format_valid": true,
+      "format_errors": [],
+      "rows_compared": 3600,
+      "differing_rows": 0,
+      "sample_diffs": [],
+      "passed": true
+    },
+    {
+      "window": "synthetic_sample",
+      "data_cutoff_date": "2026-08-15",
+      "expected_emitted_through": "2026-08-16",
+      "format_valid": true,
+      "format_errors": [],
+      "rows_compared": 4440,
+      "differing_rows": 0,
+      "sample_diffs": [],
+      "passed": true
+    }
+  ]
+}

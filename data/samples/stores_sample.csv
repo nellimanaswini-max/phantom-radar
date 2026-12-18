@@ -1,0 +1,4 @@
+store_id,name,store_format,region,timezone,label_split,source
+S001,Synthetic Saffron Hyper S001,Hyper,South,Asia/Kolkata,dev_labelled,synthetic
+S002,Synthetic Saffron Market S002,Market,West,Asia/Kolkata,dev_labelled,synthetic
+S003,Synthetic Saffron Express S003,Express,North,Asia/Kolkata,dev_labelled,synthetic

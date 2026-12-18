@@ -1,0 +1,93 @@
+version: 1
+
+limits:
+  max_file_bytes: 104857600
+  max_rows: 15000000
+  max_cols: 64
+  parse_timeout_seconds: 30
+
+quality_gates:
+  max_quarantine_rate: 0.05
+  max_missing_day_rate: 0.50
+
+column_aliases:
+  date:
+    - date
+    - obs_date
+    - trading_date
+    - day
+  store_id:
+    - store_id
+    - store
+    - store_code
+  sku_id:
+    - sku_id
+    - sku
+    - item_id
+    - product_id
+  units_sold:
+    - units_sold
+    - sales
+    - qty_sold
+    - sales_qty
+    - sold_units
+  on_hand:
+    - on_hand
+    - on_hand_eod
+    - stock
+    - inventory
+    - stock_qty
+    - on_hand_qty
+  on_promo:
+    - on_promo
+    - promo
+    - is_promo
+    - promotion
+  store_format:
+    - store_format
+    - format
+  region:
+    - region
+  city_tier:
+    - city_tier
+  size_sqft:
+    - size_sqft
+  city:
+    - city
+  state:
+    - state
+  opening_date:
+    - opening_date
+  label_split:
+    - label_split
+  timezone:
+    - timezone
+  store_name:
+    - store_name
+  sku_name:
+    - sku_name
+  category:
+    - category
+    - dept
+  sub_category:
+    - sub_category
+  brand:
+    - brand
+  pack_size:
+    - pack_size
+  shelf_life_class:
+    - shelf_life_class
+  case_pack:
+    - case_pack
+  unit_price:
+    - unit_price
+    - unit_price_inr
+    - price
+    - mrp
+  unit_cost:
+    - unit_cost
+    - unit_cost_inr
+  unit_margin:
+    - unit_margin
+    - unit_margin_inr
+    - margin

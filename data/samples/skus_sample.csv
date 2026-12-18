@@ -1,0 +1,41 @@
+sku_id,name,category,sub_category,unit_price,unit_margin,source
+SKU0001,Synthetic Dairy SKU0001,Dairy,Dairy Core,172.42,39.97,synthetic
+SKU0002,Synthetic Beverages SKU0002,Beverages,Beverages Core,432.39,109.63,synthetic
+SKU0003,Synthetic Snacks SKU0003,Snacks,Snacks Core,231.83,58.39,synthetic
+SKU0004,Synthetic Staples SKU0004,Staples,Staples Core,226.23,67.1,synthetic
+SKU0005,Synthetic Bakery SKU0005,Bakery,Bakery Core,246.29,64.58,synthetic
+SKU0006,Synthetic Personal Care SKU0006,Personal Care,Personal Care Core,405.87,130.67,synthetic
+SKU0007,Synthetic Household SKU0007,Household,Household Core,71.14,15.33,synthetic
+SKU0008,Synthetic Dairy SKU0008,Dairy,Dairy Core,333.97,65.55,synthetic
+SKU0009,Synthetic Beverages SKU0009,Beverages,Beverages Core,414.31,125.93,synthetic
+SKU0010,Synthetic Snacks SKU0010,Snacks,Snacks Core,182.64,33.61,synthetic
+SKU0011,Synthetic Staples SKU0011,Staples,Staples Core,159.78,25.47,synthetic
+SKU0012,Synthetic Bakery SKU0012,Bakery,Bakery Core,133.79,21.78,synthetic
+SKU0013,Synthetic Personal Care SKU0013,Personal Care,Personal Care Core,44.09,11.59,synthetic
+SKU0014,Synthetic Household SKU0014,Household,Household Core,343.16,58.97,synthetic
+SKU0015,Synthetic Dairy SKU0015,Dairy,Dairy Core,245.51,70.42,synthetic
+SKU0016,Synthetic Beverages SKU0016,Beverages,Beverages Core,183.8,60.86,synthetic
+SKU0017,Synthetic Snacks SKU0017,Snacks,Snacks Core,136.55,22.21,synthetic
+SKU0018,Synthetic Staples SKU0018,Staples,Staples Core,378.22,120.78,synthetic
+SKU0019,Synthetic Bakery SKU0019,Bakery,Bakery Core,279.74,48.98,synthetic
+SKU0020,Synthetic Personal Care SKU0020,Personal Care,Personal Care Core,355.4,55.31,synthetic
+SKU0021,Synthetic Household SKU0021,Household,Household Core,86.16,29.92,synthetic
+SKU0022,Synthetic Dairy SKU0022,Dairy,Dairy Core,313.0,101.92,synthetic
+SKU0023,Synthetic Beverages SKU0023,Beverages,Beverages Core,320.06,74.82,synthetic
+SKU0024,Synthetic Snacks SKU0024,Snacks,Snacks Core,329.05,66.53,synthetic
+SKU0025,Synthetic Staples SKU0025,Staples,Staples Core,77.6,12.76,synthetic
+SKU0026,Synthetic Bakery SKU0026,Bakery,Bakery Core,232.65,50.58,synthetic
+SKU0027,Synthetic Personal Care SKU0027,Personal Care,Personal Care Core,146.74,24.22,synthetic
+SKU0028,Synthetic Household SKU0028,Household,Household Core,294.44,96.82,synthetic
+SKU0029,Synthetic Dairy SKU0029,Dairy,Dairy Core,203.12,31.84,synthetic
+SKU0030,Synthetic Beverages SKU0030,Beverages,Beverages Core,366.85,94.11,synthetic
+SKU0031,Synthetic Snacks SKU0031,Snacks,Snacks Core,32.58,10.69,synthetic
+SKU0032,Synthetic Staples SKU0032,Staples,Staples Core,123.87,30.21,synthetic
+SKU0033,Synthetic Bakery SKU0033,Bakery,Bakery Core,393.79,90.33,synthetic
+SKU0034,Synthetic Personal Care SKU0034,Personal Care,Personal Care Core,206.0,45.24,synthetic
+SKU0035,Synthetic Household SKU0035,Household,Household Core,217.91,65.47,synthetic
+SKU0036,Synthetic Dairy SKU0036,Dairy,Dairy Core,372.04,122.38,synthetic
+SKU0037,Synthetic Beverages SKU0037,Beverages,Beverages Core,87.12,16.12,synthetic
+SKU0038,Synthetic Snacks SKU0038,Snacks,Snacks Core,86.15,14.28,synthetic
+SKU0039,Synthetic Staples SKU0039,Staples,Staples Core,90.29,29.52,synthetic
+SKU0040,Synthetic Bakery SKU0040,Bakery,Bakery Core,48.54,15.29,synthetic

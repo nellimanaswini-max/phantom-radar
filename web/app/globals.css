@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------
+ * Phantom Radar design tokens
+ * Canonical source of truth: web/lib/tokens.ts
+ * Never write colour literals (hex, rgb, hsl) in component files.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  /* Brand (Saffron / Harvest Amber) */
+  --pr-brand-primary: hsl(28 90% 32%);
+  --pr-brand-primary-hover: hsl(28 90% 25%);
+  --pr-brand-accent: hsl(38 92% 48%);
+  --pr-brand-primary-bg: hsl(38 82% 94%);
+  --pr-brand-primary-ink: hsl(26 88% 24%);
+  --pr-brand-primary-border: hsl(32 58% 68%);
+
+  /* Neutral warm-paper & ink scale */
+  --pr-neutral-100: hsl(38 33% 97%);
+  --pr-neutral-150: hsl(36 22% 94%);
+  --pr-neutral-200: hsl(35 16% 89%);
+  --pr-neutral-300: hsl(34 14% 78%);
+  --pr-neutral-400: hsl(32 10% 54%);
+  --pr-neutral-500: hsl(30 9% 39%);
+  --pr-neutral-700: hsl(30 10% 27%);
+  --pr-neutral-900: hsl(30 16% 12%);
+
+  /* Signal: phantom (red) */
+  --pr-signal-phantom-bg: hsl(4 78% 95%);
+  --pr-signal-phantom-fg: hsl(4 74% 34%);
+  --pr-signal-phantom-border: hsl(4 52% 48%);
+
+  /* Signal: misplaced (burnt amber-orange) */
+  --pr-signal-misplaced-bg: hsl(28 88% 94%);
+  --pr-signal-misplaced-fg: hsl(24 86% 30%);
+  --pr-signal-misplaced-border: hsl(26 70% 42%);
+
+  /* Signal: delisted (slate-teal; non-purple) */
+  --pr-signal-delisted-bg: hsl(196 24% 94%);
+  --pr-signal-delisted-fg: hsl(196 32% 28%);
+  --pr-signal-delisted-border: hsl(196 24% 44%);
+
+  /* Signal: ok (forest green) */
+  --pr-signal-ok-bg: hsl(145 46% 93%);
+  --pr-signal-ok-fg: hsl(145 58% 25%);
+  --pr-signal-ok-border: hsl(145 45% 36%);
+
+  /* Surfaces */
+  --pr-surface-page: hsl(38 33% 97%);
+  --pr-surface-card: hsl(0 0% 100%);
+  --pr-surface-card-muted: hsl(36 22% 94%);
+  --pr-surface-card-border: hsl(35 16% 89%);
+  --pr-surface-input-border: hsl(32 12% 50%);
+  --pr-surface-row-active: hsl(38 75% 95%);
+  --pr-surface-tape: hsl(43 72% 90%);
+  --pr-surface-tape-border: hsl(40 36% 62%);
+
+  /* Text */
+  --pr-text-primary: hsl(30 16% 12%);
+  --pr-text-secondary: hsl(30 10% 27%);
+  --pr-text-muted: hsl(30 9% 39%);
+  --pr-text-inverse: hsl(0 0% 100%);
+  --pr-text-link: hsl(28 90% 32%);
+
+  /* Shadows */
+  --pr-shadow-sm: 0 1px 2px 0 hsl(30 16% 12% / 0.06);
+  --pr-shadow-md: 0 2px 8px 0 hsl(30 16% 12% / 0.09);
+  --pr-shadow-lg: 0 6px 20px 0 hsl(30 16% 12% / 0.12);
+
+  /* Radius */
+  --pr-radius-sm: 4px;
+  --pr-radius-md: 8px;
+  --pr-radius-lg: 12px;
+  --pr-radius-full: 9999px;
+}
+
+/* Tailwind v4 theme extension */
+@theme inline {
+  --color-background: var(--pr-surface-page);
+  --color-foreground: var(--pr-text-primary);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Expose semantic tokens as Tailwind colour utilities */
+  --color-brand: var(--pr-brand-primary);
+  --color-brand-hover: var(--pr-brand-primary-hover);
+  --color-brand-accent: var(--pr-brand-accent);
+  --color-brand-bg: var(--pr-brand-primary-bg);
+  --color-surface: var(--pr-surface-card);
+  --color-surface-muted: var(--pr-surface-card-muted);
+  --color-border: var(--pr-surface-card-border);
+}
+
+/* Base resets */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: 15px;
+  }
+
+  body {
+    background: var(--pr-surface-page);
+    color: var(--pr-text-primary);
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Typography helpers */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family:
+      var(--font-bricolage), var(--font-dm-sans), system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--pr-text-primary);
+    margin: 0;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  }
+
+  a {
+    color: var(--pr-text-link);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Focus ring — visible and meets 3:1 UI contrast */
+:focus-visible {
+  outline: 2px solid var(--pr-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
